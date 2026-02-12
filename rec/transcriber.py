@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 import os
-from dataclasses import dataclass, field
+from dataclasses import dataclass
 from pathlib import Path
 
 from rec.config import Config, PROJECT_ROOT
@@ -25,18 +25,17 @@ class TranscriptionResult:
     duration: float
 
 
-def load_glossary_terms(config: Config) -> list[str]:
-    """Load domain terms from all project glossary files for context bias."""
+def load_glossary_terms() -> list[str]:
+    """Load domain terms from glossary.md for transcription context bias."""
+    glossary = PROJECT_ROOT / "glossary.md"
+    if not glossary.exists():
+        return []
     terms: set[str] = set()
-    for name in config.project_names():
-        glossary = PROJECT_ROOT / name / "glossary.md"
-        if not glossary.exists():
+    for line in glossary.read_text().splitlines():
+        stripped = line.strip()
+        if not stripped or stripped.startswith("#") or stripped.startswith("<!--"):
             continue
-        for line in glossary.read_text().splitlines():
-            stripped = line.strip()
-            if not stripped or stripped.startswith("#") or stripped.startswith("<!--"):
-                continue
-            terms.add(stripped)
+        terms.add(stripped)
     return sorted(terms)[:100]
 
 

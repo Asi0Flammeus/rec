@@ -34,7 +34,7 @@ inbox/ (temp) → recordings/{project}/{date - name}/ (permanent)
 - **Claude CLI (`claude -p`), not Anthropic SDK**: All AI calls go through subprocess to the `claude` CLI with `--output-format json --json-schema`. The CLI returns `{"result": "<json-string>"}` — double parse required.
 - **ffmpeg SIGINT, not SIGTERM**: ffmpeg needs SIGINT to finalize file headers properly.
 - **Silence monitor as separate process**: `parec` streams raw PCM, computes RMS dB per second, runs alongside ffmpeg.
-- **Project metadata vs recording data**: `{project}/glossary.md` and `scoring.md` are committed (tracked knowledge). `recordings/` and `inbox/` are gitignored (large media).
+- **Metadata vs recording data**: `glossary.md` and `scoring.md` at root are committed (tracked knowledge). `recordings/` and `inbox/` are gitignored (large media).
 - **Runtime state**: PID file + state.json in `$XDG_RUNTIME_DIR/rec/`.
 
 ### Module Responsibilities
@@ -55,9 +55,9 @@ inbox/ (temp) → recordings/{project}/{date - name}/ (permanent)
 ```
 config.toml              # settings
 projects.md              # project descriptions for AI classification
+glossary.md              # domain terms (transcription context bias)
+scoring.md               # scoring rubric (synthesis quality)
 templates/*.j2           # output templates
-{project}/glossary.md    # domain terms (transcription context bias)
-{project}/scoring.md     # scoring rubric (synthesis quality)
 recordings/{project}/    # output folders (gitignored)
 inbox/                   # temp recordings (gitignored)
 rec/                     # Python package
@@ -74,8 +74,8 @@ rec/                     # Python package
 ## TODO
 
 - [ ] Fill `projects.md` with real project descriptions
-- [ ] Add domain terms to `{project}/glossary.md` files
-- [ ] Define scoring criteria in `{project}/scoring.md` files
+- [ ] Add domain terms to `glossary.md`
+- [ ] Define scoring criteria in `scoring.md`
 - [ ] Set up Google Cloud credentials and `rec auth`
 - [ ] Fill `gdrive_folder_id` per project in `config.toml`
 - [ ] End-to-end test with a real recording

@@ -55,7 +55,7 @@ class Pipeline:
         _notify("Processing", "Transcribing audio...")
         from rec.transcriber import Transcriber, load_glossary_terms
 
-        context_bias = load_glossary_terms(self.config)
+        context_bias = load_glossary_terms()
         transcriber = Transcriber(self.config)
         result = transcriber.transcribe(
             audio_path,
@@ -113,10 +113,7 @@ class Pipeline:
 
         # Step 6: Synthesize
         _notify("Processing", "Generating synthesis...")
-        synthesis = agents.synthesize(
-            classification.corrected_transcript,
-            classification.project,
-        )
+        synthesis = agents.synthesize(classification.corrected_transcript)
 
         # Step 7: Render and save synthesis.md
         synthesis_md = self.jinja.get_template("synthesis.md.j2").render(
@@ -142,7 +139,7 @@ class Pipeline:
 
         # Step 9: Append glossary suggestions
         if classification.glossary_suggestions:
-            glossary_path = PROJECT_ROOT / classification.project / "glossary.md"
+            glossary_path = PROJECT_ROOT / "glossary.md"
             existing = glossary_path.read_text() if glossary_path.exists() else ""
             existing_terms = {
                 line.strip()

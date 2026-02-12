@@ -61,9 +61,8 @@ rec process path/to/recording.mp3
 ├── templates/                  # Jinja2 output templates
 │   ├── synthesis.md.j2
 │   └── transcript.md.j2
-├── {project}/                  # Per-project metadata (committed)
-│   ├── glossary.md             # Domain terms for transcription bias
-│   └── scoring.md              # Scoring rubric for synthesis
+├── glossary.md                 # Domain terms for transcription bias
+├── scoring.md                  # Scoring rubric for synthesis quality
 ├── recordings/                 # Output (gitignored)
 │   └── {project}/
 │       └── {YYYY-MM-DD - name}/

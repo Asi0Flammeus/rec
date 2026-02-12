@@ -93,15 +93,8 @@ class RecordingAgents:
     def __init__(self, config: Config) -> None:
         self.config = config
         self.projects_md = (PROJECT_ROOT / "projects.md").read_text()
-        self.glossaries = self._load_glossaries()
-
-    def _load_glossaries(self) -> str:
-        parts: list[str] = []
-        for name in self.config.project_names():
-            path = PROJECT_ROOT / name / "glossary.md"
-            if path.exists():
-                parts.append(f"## {name}\n{path.read_text()}")
-        return "\n\n".join(parts)
+        glossary_path = PROJECT_ROOT / "glossary.md"
+        self.glossary = glossary_path.read_text() if glossary_path.exists() else ""
 
     def classify_and_correct(self, transcript: str) -> ClassificationResult:
         """Classify transcript into a project and correct domain terminology."""
@@ -117,7 +110,7 @@ class RecordingAgents:
         )
         user_prompt = (
             f"{transcript}\n\n---\n\nPROJECTS:\n{self.projects_md}"
-            f"\n\n---\n\nGLOSSARIES:\n{self.glossaries}"
+            f"\n\n---\n\nGLOSSARY:\n{self.glossary}"
         )
         data = _run_claude(
             system_prompt=system_prompt,
@@ -132,9 +125,9 @@ class RecordingAgents:
             glossary_suggestions=data["glossary_suggestions"],
         )
 
-    def synthesize(self, corrected_transcript: str, project_name: str) -> SynthesisResult:
+    def synthesize(self, corrected_transcript: str) -> SynthesisResult:
         """Generate a synthesis with summary, actions, and quality score."""
-        scoring_path = PROJECT_ROOT / project_name / "scoring.md"
+        scoring_path = PROJECT_ROOT / "scoring.md"
         scoring_md = scoring_path.read_text()
 
         system_prompt = (

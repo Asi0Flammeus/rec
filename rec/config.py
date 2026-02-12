@@ -97,9 +97,15 @@ class Config:
         d.mkdir(exist_ok=True)
         return d
 
-    def project_dir(self, name: str) -> Path:
-        d = PROJECT_ROOT / name
+    @property
+    def recordings_dir(self) -> Path:
+        d = PROJECT_ROOT / "recordings"
         d.mkdir(exist_ok=True)
+        return d
+
+    def project_dir(self, name: str) -> Path:
+        d = self.recordings_dir / name
+        d.mkdir(parents=True, exist_ok=True)
         return d
 
     def project_names(self) -> list[str]:

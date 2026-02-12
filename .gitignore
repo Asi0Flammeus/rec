@@ -5,3 +5,7 @@ __pycache__/
 dist/
 build/
 .sync_state.json
+
+# Recording data (large media files, generated outputs)
+recordings/
+inbox/

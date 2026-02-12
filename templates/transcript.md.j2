@@ -1,0 +1,14 @@
+---
+project: {{ project }}
+date: {{ date }}
+filename: {{ filename }}
+duration: {{ duration }}
+language: {{ language }}
+---
+
+## Transcript
+
+{% for seg in segments -%}
+**[{{ seg.start }}] {{ seg.speaker }}**: {{ seg.text }}
+
+{% endfor %}

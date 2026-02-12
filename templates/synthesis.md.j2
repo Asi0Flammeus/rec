@@ -1,0 +1,29 @@
+---
+project: {{ project }}
+date: {{ date }}
+filename: {{ filename }}
+score: {{ score }}
+duration: {{ duration }}
+---
+
+## TLDR
+
+{{ tldr }}
+
+## Summary
+
+{{ summary }}
+
+## Action Items
+
+{% for action in actions -%}
+- [ ] {{ action }}
+{% endfor %}
+
+## Score: {{ score }}/10
+
+{{ score_reasoning }}
+
+## Feedback
+
+{{ feedback }}

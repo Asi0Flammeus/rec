@@ -1,0 +1,36 @@
+[recording]
+default_mode = "audio"          # "audio" or "video"
+default_screen = "eDP"          # xrandr output name
+audio_format = "mp3"
+audio_bitrate = "128k"
+video_codec = "libx264"
+video_preset = "ultrafast"
+mic_source = "auto"             # "auto" = first non-monitor source from pactl
+system_source = "auto"          # "auto" = first .monitor source from pactl
+min_duration_seconds = 5        # skip post-processing if shorter
+
+[silence]
+threshold_db = -40
+warning_minutes = 3
+auto_stop_minutes = 10
+
+[transcription]
+model = "mistral-large-latest"
+diarize = true
+
+[agents]
+model = "sonnet"
+
+[paths]
+obsidian_vault = "~/vaultsync/nondual-mind/References/Generative Notes"
+gdrive_credentials = "~/.config/rec/gdrive_credentials.json"
+gdrive_token = "~/.config/rec/gdrive_token.json"
+
+[projects.willux]
+gdrive_folder_id = ""           # fill after Google Drive setup
+
+[projects.crqpt]
+gdrive_folder_id = ""
+
+[projects.planb-network]
+gdrive_folder_id = ""

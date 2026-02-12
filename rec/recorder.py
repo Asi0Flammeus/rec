@@ -14,6 +14,8 @@ from pathlib import Path
 
 from rec.config import Config
 
+import sys
+
 
 @dataclass
 class ScreenGeometry:
@@ -152,6 +154,23 @@ class Recorder:
     def _timestamp(self) -> str:
         return datetime.now().strftime("%Y-%m-%d_%H-%M-%S")
 
+    def _start_silence_monitor(self, ffmpeg_pid: int, mic_source: str) -> int | None:
+        """Spawn silence monitor as a detached subprocess."""
+        sc = self.config.silence
+        proc = subprocess.Popen(
+            [sys.executable, "-m", "rec.silence",
+             "--pid", str(ffmpeg_pid),
+             "--source", mic_source,
+             "--threshold", str(sc.threshold_db),
+             "--warning", str(sc.warning_minutes * 60),
+             "--auto-stop", str(sc.auto_stop_minutes * 60)],
+            stdin=subprocess.DEVNULL,
+            stdout=subprocess.DEVNULL,
+            stderr=subprocess.DEVNULL,
+            start_new_session=True,
+        )
+        return proc.pid
+
     def _audio_input_args(self, mic: str, system: str) -> list[str]:
         """Build ffmpeg input args for dual-source audio with amerge."""
         return [
@@ -183,10 +202,12 @@ class Recorder:
             start_new_session=True,
         )
 
+        silence_pid = self._start_silence_monitor(proc.pid, mic)
+
         state = RecordingState(
             mode="audio",
             pid=proc.pid,
-            silence_pid=None,
+            silence_pid=silence_pid,
             output_path=str(output),
             start_time=time.time(),
         )
@@ -225,10 +246,12 @@ class Recorder:
             start_new_session=True,
         )
 
+        silence_pid = self._start_silence_monitor(proc.pid, mic)
+
         state = RecordingState(
             mode="video",
             pid=proc.pid,
-            silence_pid=None,
+            silence_pid=silence_pid,
             output_path=str(output),
             start_time=time.time(),
         )
